@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
+/**
+ * The site is fully static, so it is exported as plain HTML/CSS/JS (`out/`).
+ * Deploy `out/` anywhere, or push the repo to Vercel as-is.
+ */
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
